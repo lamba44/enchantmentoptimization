@@ -26,16 +26,6 @@ const Footer = () => {
                 </p>
 
                 <p className="footerbot">
-                    <a
-                        href="https://github.com/lamba44/enchantmentoptimization"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-                </p>
-
-                <p className="footerbot">
                     <a href="mailto:codewithbottle@gmail.com">
                         codewithbottle@gmail.com
                     </a>
