@@ -326,6 +326,7 @@ class MinHeap {
 /* -------------------- Main search function -------------------- */
 
 export function computeOptimalEnchantPlan(data) {
+    combineMemo.clear();
     // prepare target node
     const target = {
         item: data.targetItem,
@@ -391,7 +392,12 @@ export function computeOptimalEnchantPlan(data) {
             totalXP: 0,
             timeMs: 0,
             steps: [],
-            finalItem: target,
+            finalItem: {
+                item: target.item,
+                isBook: false,
+                rc: 0,
+                ench: data.existingEnchantments || {},
+            },
         };
     }
 

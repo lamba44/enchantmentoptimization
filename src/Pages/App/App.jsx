@@ -139,6 +139,11 @@ const App = () => {
         return false;
     };
 
+    // Every section's picks, so a choice in one grays out clashes in the others
+    const pickedSets = [targetItemEnchants, sacItemEnchants, sacBooksEnchants];
+    const conflictsWithPicks = (name) =>
+        pickedSets.some((set) => hasConflict(name, set));
+
     // Sync sacItem to selectedSub and reset per-item selections when changing target
     React.useEffect(() => {
         if (selectedSub) {
@@ -174,6 +179,14 @@ const App = () => {
 
     // Unified toggle that only affects the provided set (no cross-set effects)
     const handleToggle = (ename, setEnchants, enchants) => {
+        // Ignore clicks on enchants that clash with a pick in another section
+        const blocked =
+            !enchants[ename] &&
+            pickedSets.some(
+                (set) => set !== enchants && hasConflict(ename, set),
+            );
+        if (blocked) return;
+
         setEnchants((prev) => {
             const copy = { ...prev };
             if (!copy[ename]) {
@@ -183,7 +196,9 @@ const App = () => {
                         delete copy[existingEnch];
                     }
                 }
-                copy[ename] = 1; // default level 1
+                // default to the highest level
+                copy[ename] =
+                    currentEnchants.find((e) => e.name === ename)?.max || 1;
             } else {
                 // deselect
                 delete copy[ename];
@@ -641,9 +656,8 @@ const App = () => {
                                                                     ] || 0;
                                                                 const isDisabled =
                                                                     !selectedLevel &&
-                                                                    hasConflict(
+                                                                    conflictsWithPicks(
                                                                         ench.name,
-                                                                        targetItemEnchants,
                                                                     );
                                                                 const isActive =
                                                                     !!selectedLevel;
@@ -791,6 +805,13 @@ const App = () => {
                                                             }`}
                                                             onClick={() => {
                                                                 setSacMode(m);
+                                                                if (
+                                                                    m ===
+                                                                    "Books"
+                                                                )
+                                                                    setSacItemEnchants(
+                                                                        {},
+                                                                    );
                                                                 setErrorMessage(
                                                                     "",
                                                                 );
@@ -830,9 +851,8 @@ const App = () => {
                                                                     ] || 0;
                                                                 const isDisabled =
                                                                     !selectedLevel &&
-                                                                    hasConflict(
+                                                                    conflictsWithPicks(
                                                                         ench.name,
-                                                                        sacBooksEnchants,
                                                                     );
                                                                 const isActive =
                                                                     !!selectedLevel;
@@ -966,9 +986,8 @@ const App = () => {
                                                                         ] || 0;
                                                                     const isDisabled =
                                                                         !selectedLevel &&
-                                                                        hasConflict(
+                                                                        conflictsWithPicks(
                                                                             ench.name,
-                                                                            sacItemEnchants,
                                                                         );
                                                                     const isActive =
                                                                         !!selectedLevel;
@@ -1091,9 +1110,8 @@ const App = () => {
                                                                         ] || 0;
                                                                     const isDisabled =
                                                                         !selectedLevel &&
-                                                                        hasConflict(
+                                                                        conflictsWithPicks(
                                                                             ench.name,
-                                                                            sacBooksEnchants,
                                                                         );
                                                                     const isActive =
                                                                         !!selectedLevel;

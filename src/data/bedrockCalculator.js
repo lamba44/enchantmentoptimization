@@ -247,6 +247,7 @@ class MinHeap {
 /* ===================== MAIN SEARCH ===================== */
 
 export function computeOptimalEnchantPlan(data) {
+    combineMemo.clear();
     const target = {
         item: data.targetItem,
         isBook: false,
