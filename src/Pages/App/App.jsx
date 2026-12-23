@@ -232,7 +232,7 @@ const App = () => {
         setCalculationResult(null);
 
         if (!selectedSub) {
-            setErrorMessage("Error: No target item selected.");
+            setErrorMessage("Please choose an item to enchant first.");
             return;
         }
 
@@ -241,19 +241,23 @@ const App = () => {
             Object.keys(targetItemEnchants).length === 0
         ) {
             setErrorMessage(
-                "Error: No existing enchantments selected for target item.",
+                'You ticked "already has enchantments" but picked none. Pick some, or untick the box.',
             );
             return;
         }
 
         if (!sacMode) {
-            setErrorMessage("Error: No sacrifice mode selected.");
+            setErrorMessage(
+                "Please choose how to combine: Books only or Item + Books.",
+            );
             return;
         }
 
         if (sacMode === "Books") {
             if (Object.keys(sacBooksEnchants).length === 0) {
-                setErrorMessage("Error: No books selected for sacrifice.");
+                setErrorMessage(
+                    "Pick at least one enchantment to add as a book.",
+                );
                 return;
             }
         } else if (sacMode === "Item & Books") {
@@ -262,16 +266,18 @@ const App = () => {
             const hasBooks = Object.keys(sacBooksEnchants).length > 0;
             if (!hasSacrificeEnchants && !hasBooks) {
                 setErrorMessage(
-                    "Error: No sacrifice enchantments or books selected.",
+                    "Pick the enchantments on the second item and the books to add.",
                 );
                 return;
             }
             if (!hasSacrificeEnchants) {
-                setErrorMessage("Error: No sacrifice enchantments selected.");
+                setErrorMessage("Pick the enchantments on the second item.");
                 return;
             }
             if (!hasBooks) {
-                setErrorMessage("Error: No books selected.");
+                setErrorMessage(
+                    "Pick at least one enchantment to add as a book.",
+                );
                 return;
             }
         }
@@ -521,7 +527,9 @@ const App = () => {
                                 <>
                                     {/* Edition toggle */}
                                     <div className="edition-toggle">
-                                        <div className="cat-help">Edition:</div>
+                                        <div className="cat-help">
+                                            Minecraft Edition:
+                                        </div>
                                         <button
                                             className={`edition-btn ${
                                                 edition === "Java"
@@ -548,7 +556,9 @@ const App = () => {
                                         </button>
                                     </div>
 
-                                    <p className="cat-help">Select Item:</p>
+                                    <p className="cat-help">
+                                        What are you enchanting?
+                                    </p>
                                     <div className="cat-select">
                                         {Object.keys(subcats).map((cat) => (
                                             <button
@@ -628,22 +638,21 @@ const App = () => {
                                                     }}
                                                 />
                                                 <span>
-                                                    Existing enchantments on
-                                                    your {selectedSub} (uncheck
-                                                    if none)
+                                                    My {selectedSub} already has
+                                                    enchantments
                                                 </span>
                                             </label>
                                             <span className="note">
-                                                Existing enchantments only
-                                                supported for items from
-                                                loot/enchanting tables/villager
-                                                trades/fishing.
+                                                Only for items never used in an
+                                                anvil, e.g. from loot,
+                                                enchanting tables, villager
+                                                trades or fishing.
                                             </span>
                                             {existingEnchantsChecked && (
                                                 <div className="existing-enchants-grid">
                                                     <div className="existing-enchants-title">
-                                                        Select the enchantments
-                                                        already present on your{" "}
+                                                        Pick the enchantments
+                                                        already on your{" "}
                                                         {selectedSub}:
                                                     </div>
                                                     <div className="sac-enchants-grid">
@@ -768,12 +777,12 @@ const App = () => {
 
                                     <div className="slots-area">
                                         <div className="slot target-slot">
-                                            {selectedSub || "Select item"}
+                                            {selectedSub || "Pick an item"}
                                         </div>
                                         <div className="plus-sign">+</div>
                                         <div
                                             className="slot sacrifice-slot"
-                                            title="Select sacrifice mode below"
+                                            title="Choose how to combine below"
                                         >
                                             {selectedSub
                                                 ? sacMode
@@ -783,15 +792,15 @@ const App = () => {
                                                           "Item & Books" &&
                                                           (sacItem ||
                                                               "Same item + books"))
-                                                    : "Select mode"
-                                                : "Select target first"}
+                                                    : "Pick a mode"
+                                                : "Pick an item first"}
                                         </div>
                                     </div>
 
                                     {selectedSub && (
                                         <>
                                             <p className="cat-help-sac">
-                                                Select Combining Mode:
+                                                Combine your item with:
                                             </p>
                                             <div className="sac-mode-row">
                                                 {["Books", "Item & Books"].map(
@@ -820,7 +829,9 @@ const App = () => {
                                                                 );
                                                             }}
                                                         >
-                                                            {m}
+                                                            {m === "Books"
+                                                                ? "Books only"
+                                                                : "Item + Books"}
                                                         </button>
                                                     ),
                                                 )}
@@ -828,7 +839,8 @@ const App = () => {
 
                                             {!sacMode && (
                                                 <div className="mode-prompt">
-                                                    Please select a mode above
+                                                    Pick an option above to
+                                                    continue
                                                 </div>
                                             )}
 
@@ -837,8 +849,10 @@ const App = () => {
                                                 <div className="sac-books-editor">
                                                     <div className="books-header">
                                                         <div className="books-title">
-                                                            Enchanted Books to
-                                                            use:
+                                                            Pick the
+                                                            enchantments you
+                                                            have as books (one
+                                                            book each):
                                                         </div>
                                                     </div>
                                                     <div className="books-grid">
@@ -965,14 +979,16 @@ const App = () => {
                                                     <div className="sac-item-editor">
                                                         <div className="sac-item-header">
                                                             <div className="sac-item-title">
-                                                                Sacrifice Item:{" "}
+                                                                Second item to
+                                                                merge in (gets
+                                                                used up):{" "}
                                                                 {sacItem}
                                                             </div>
                                                             <div className="sac-item-subtitle">
-                                                                Select
+                                                                Pick the
                                                                 enchantments
-                                                                present on the
-                                                                sacrifice{" "}
+                                                                already on the
+                                                                second{" "}
                                                                 {selectedSub}
                                                             </div>
                                                         </div>
@@ -1096,8 +1112,10 @@ const App = () => {
                                                     <div className="sac-books-editor">
                                                         <div className="books-header">
                                                             <div className="books-title">
-                                                                Enchanted Books
-                                                                to use:
+                                                                Pick the
+                                                                enchantments you
+                                                                have as books
+                                                                (one book each):
                                                             </div>
                                                         </div>
                                                         <div className="books-grid">
@@ -1248,9 +1266,8 @@ const App = () => {
                                 <div className="loading-text">
                                     Calculating your results… <br />
                                     <span className="loading-fact">
-                                        Extremely complex calculations can take
-                                        a minute or two. Did you know?{" "}
-                                        {loadingFact}
+                                        Complex calculations can take a minute
+                                        or two. Did you know? {loadingFact}
                                     </span>
                                 </div>
                             </div>
@@ -1286,7 +1303,9 @@ const App = () => {
                                         </div>
 
                                         <div className="steps-title">
-                                            Follow these steps:
+                                            Follow these steps at an anvil
+                                            (first item in the left slot, second
+                                            in the right):
                                         </div>
 
                                         {calculationResult.steps.length ===
@@ -1367,7 +1386,7 @@ const App = () => {
                                                         </div>
                                                         <div className="result-view">
                                                             <div className="result-label">
-                                                                Outcome:
+                                                                You get:
                                                             </div>
                                                             <div className="item-box result-item">
                                                                 <div className="item-name">
@@ -1456,10 +1475,10 @@ const App = () => {
                             </div>
                         ) : (
                             <div className="result-placeholder">
-                                <p>Calculation results will appear here</p>
+                                <p>Your step-by-step plan will appear here</p>
                                 <p>
-                                    Select your items and enchantments, then
-                                    click "Calculate"
+                                    Pick an item and the enchantments you want,
+                                    then click "Calculate"
                                 </p>
                             </div>
                         )}

@@ -340,7 +340,7 @@ export function computeOptimalEnchantPlan(data) {
     if (!best)
         return {
             success: false,
-            reason: "No valid merge order found",
+            reason: "No valid order found. A step may cost 40+ levels (Too Expensive!), or the books add nothing new.",
             timeMs: performance.now() - start,
         };
 
