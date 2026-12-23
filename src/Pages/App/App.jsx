@@ -439,7 +439,7 @@ const App = () => {
 
     return (
         <div className="container">
-            <h1 className="appheader">MINECRAFT ENCHANTING OPTIMIZER</h1>
+            <h1 className="appheader">MINECRAFT ENCHANTMENT OPTIMIZER</h1>
             <div className="bentogrid">
                 <header className="topsect" role="banner">
                     <div className="introbox">
@@ -1470,6 +1470,17 @@ const App = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                        <p className="support-prompt">
+                                            Free with no ads. Did this save you
+                                            XP?{" "}
+                                            <a
+                                                href="https://buymeacoffee.com/codewithbottle"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                Buy Me A Coffee
+                                            </a>
+                                        </p>
                                     </>
                                 )}
                             </div>

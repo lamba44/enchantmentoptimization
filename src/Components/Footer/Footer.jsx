@@ -6,8 +6,8 @@ const Footer = () => {
         <footer className="appfooter" role="contentinfo">
             <div className="footertext">
                 <p className="footertop">
-                    More useful tools and optimizers are planned and coming
-                    soon.
+                    Multi-language support coming soon! More useful
+                    tools/optimizers are in the works!
                 </p>
 
                 <p className="footermid">

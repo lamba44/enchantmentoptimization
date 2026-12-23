@@ -65,7 +65,9 @@
     border-radius: 6px;
     border: 2px solid #3d8f3d;
     text-shadow: 1px 1px 0px #000;
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease;
 }
 .headerbtn:hover {
     background-color: #66cc66;
@@ -186,7 +188,9 @@
     display: flex;
     gap: 12px;
     align-items: center;
-    transition: opacity 0.12s ease, transform 0.12s ease;
+    transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
     flex-wrap: wrap;
     justify-content: flex-start;
     align-items: flex-start;
@@ -723,4 +727,26 @@
     .subcat-btn {
         padding: 4px 14px;
     }
+}
+
+/* Donation prompt under results */
+.support-prompt {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #ccc;
+    background-color: transparent;
+}
+
+.support-prompt a {
+    color: #edc531;
+    font-style: normal;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.support-prompt a:hover {
+    text-decoration: underline;
 }
